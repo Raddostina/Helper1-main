@@ -74,19 +74,19 @@
 <div class="excel-downloads"><strong>Excel файлове</strong><div class="download-links"><a href="November_2026.xlsx" download>↓ November 2026 – работен график (.xlsx)</a><a href="WF_EXP_RULES_UPDATES.xlsx" download>↓ WF_EXP_RULES_UPDATES – актуални правила (.xlsx)</a></div><p class="helper-note">Работният график и таблицата с WF-exp правилата са отделни Excel файлове. При месечна актуализация заменяй само файла на графика. WF-exp правилата се изтеглят от отделния файл WF_EXP_RULES_UPDATES.xlsx.</p></div>
 <div class="sheet-frames">
 <section class="sheet-frame november-excel-frame">
-<h3>Актуален работен график – November 2026</h3>
+<h3>Актуален работен график – December 2026</h3>
 <p class="helper-note">Графикът се зарежда директно от Google Drive / Google Sheets. При месечна актуализация качи новия файл в Google Drive, отвори го с Google Sheets и замени линка в кода с новия.</p>
 <div class="google-sheet-wrap">
   <!-- МЕСЕЧНА АКТУАЛИЗАЦИЯ:
        След като качиш новия график в Google Drive и го отвориш с Google Sheets,
        копирай линка за вграждане (Embed) и го постави в src по-долу.
        Не променяй линка в секцията "Архивен график – October 2026". -->
-  <iframe title="Актуален работен график – November 2026"
-    src="https://docs.google.com/spreadsheets/d/1NJpP4lqnLw5s03Ext2Y0MaylQGvh0j1q/edit?usp=sharing&ouid=118139578886591461186&rtpof=true&sd=true"
+  <iframe title="Актуален работен график – December 2026"
+    src="https://docs.google.com/spreadsheets/d/1tXaN_0Cez3wPl93pxe1mq7qAVoa97LRz/edit?usp=sharing&ouid=118139578886591461186&rtpof=true&sd=true"
     loading="lazy" allowfullscreen></iframe>
 </div>
-<details class="archive-details"><summary>Архивен график – October 2026</summary>
-<iframe title="Архивен работен график October 2026" loading="lazy" src="https://docs.google.com/spreadsheets/d/1Q3hWgbh98--00LMjQaqf7JBAnEIJVXHt/edit?usp=sharing&ouid=118139578886591461186&rtpof=true&sd=true"></iframe>
+<details class="archive-details"><summary>Архивен график – November 2026</summary>
+<iframe title="Архивен работен график November 2026" loading="lazy" src="https://docs.google.com/spreadsheets/d/1NJpP4lqnLw5s03Ext2Y0MaylQGvh0j1q/edit?usp=sharing&ouid=118139578886591461186&rtpof=true&sd=true"></iframe>
 </details>
 </section>
 <section class="sheet-frame"><h3>WF-exp rules – актуални правила</h3><iframe title="WhiteFlag правила и актуализации" loading="lazy" src="https://docs.google.com/spreadsheets/d/1OFBzGvt_tx3ybsoLUU_kCl4mS4mKOpf_/edit?usp=sharing&ouid=118139578886591461186&rtpof=true&sd=true"></iframe></section>
@@ -101,7 +101,7 @@
 <p class="helper-note">Трите нови правила са добавени към съществуващия файл „WF_EXP_RULES_UPDATES.xlsx“, заедно с всички предишни правила.</p>
 </section>
 </div></div></section>
-<footer>Credit Control Helper · Редизайн с пренесено оригинално съдържание</footer></main></div><script>
+<footer>Credit Control Helper </footer></main></div><script>
 const activeUser=sessionStorage.getItem("cch_user");
 if(!activeUser){window.location.replace("index.html");}
 const nameNode=document.getElementById("loggedUserName");
@@ -117,7 +117,7 @@ document.getElementById("logoutButton")?.addEventListener("click",()=>{sessionSt
  const firstName={'Georgi Yanev':'Георги','Desislava Metodieva':'Десислава','Domenika Stoyanova':'Доменика','Radostina Sabeva':'Радостина','Vesela Milusheva':'Весела'}[user];
  const box=document.getElementById('shiftCountdown'),timeNode=document.getElementById('shiftCountdownTime'),detail=document.getElementById('shiftCountdownDetail');
  if(!box||!timeNode||!detail)return;
- const times={1:['08:30','17:00'],2:['13:30','22:00'],3:['09:30','18:00'],5:['10:00','19:00']};
+ const times={1:['08:30','17:00'],2:['13:30','22:00'],3:['09:30','18:00'],5:['10:00','18:30']};
  const names={1:'Първа смяна',2:'Втора смяна',3:'Трета смяна',5:'Пета смяна'};
  const pad=n=>String(n).padStart(2,'0');
  function update(){
@@ -131,9 +131,9 @@ document.getElementById("logoutButton")?.addEventListener("click",()=>{sessionSt
    if(now>=end){timeNode.textContent='Работният ден приключи';detail.textContent='Работно време · 08:00–17:00 ч.';return;}
    const sec=Math.floor((end-now)/1000),hh=Math.floor(sec/3600),mm=Math.floor(sec%3600/60),ss=sec%60;timeNode.textContent=pad(hh)+':'+pad(mm)+':'+pad(ss);detail.textContent='Оставащо време · край в 17:00 ч.';return;
   }
-  if(now.getFullYear()!==2026||now.getMonth()!==10){box.classList.add('no-shift');timeNode.textContent='Няма график';detail.textContent='Наличен е графикът за ноември 2026 г.';return;}
+  if(now.getFullYear()!==2026||now.getMonth()!==10){box.classList.add('no-shift');timeNode.textContent='Няма график';detail.textContent='Наличен е графикът за декември 2026 г.';return;}
   const days=roster[firstName];
-  if(!days){box.classList.add('no-shift');timeNode.textContent='Няма данни';detail.textContent='Няма ред за '+(firstName||'този профил')+' в ноемврийския график.';return;}
+  if(!days){box.classList.add('no-shift');timeNode.textContent='Няма данни';detail.textContent='Няма ред за '+(firstName||'този профил')+' в декемврийския график.';return;}
   const code=days[now.getDate()-1];
   if(code===0||code==null){box.classList.add('no-shift');timeNode.textContent='Почивен ден';detail.textContent='Днес няма планирана смяна.';return;}
   if(code===6){box.classList.add('no-shift');timeNode.textContent='Stand by';detail.textContent='Днес си на Stand by.';return;}
