@@ -24,7 +24,15 @@
 @media(max-width:560px){.personal-notes-grid{grid-template-columns:1fr}.personal-notes-compose-actions{align-items:stretch}.personal-note-add{width:100%;margin-left:0}.personal-notes-private{white-space:normal}}
 </style>
 
-<style>.shift-countdown{margin-top:12px;padding:11px 10px;background:#2b3933;border:1px solid #405047;border-radius:10px}.shift-countdown-label{font-size:10px;color:#bdc9bf;line-height:1.35}.shift-countdown-time{font-size:22px;font-weight:800;letter-spacing:.04em;color:#b5e61d;font-variant-numeric:tabular-nums;margin:3px 0}.shift-countdown-detail{font-size:10px;color:#aab8ae;line-height:1.4}.shift-countdown.no-shift .shift-countdown-time{font-size:14px;color:#d8e0da;letter-spacing:0}@media(max-width:680px){.shift-countdown{display:none}}</style></head><body>
+<style>.shift-countdown{margin-top:12px;padding:11px 10px;background:#2b3933;border:1px solid #405047;border-radius:10px}.shift-countdown-label{font-size:10px;color:#bdc9bf;line-height:1.35}.shift-countdown-time{font-size:22px;font-weight:800;letter-spacing:.04em;color:#b5e61d;font-variant-numeric:tabular-nums;margin:3px 0}.shift-countdown-detail{font-size:10px;color:#aab8ae;line-height:1.4}.shift-countdown.no-shift .shift-countdown-time{font-size:14px;color:#d8e0da;letter-spacing:0}@media(max-width:680px){.shift-countdown{display:none}}</style>\n<style>
+#monthlyScheduleTable table{border-collapse:collapse;min-width:100%;font-size:11px;background:#fff}
+#monthlyScheduleTable th,#monthlyScheduleTable td{border:1px solid #e1e7de;padding:6px 7px;text-align:center;white-space:nowrap}
+#monthlyScheduleTable th{background:#263a32;color:#fff;position:sticky;top:0}
+#monthlyScheduleTable td:first-child,#monthlyScheduleTable th:first-child{position:sticky;left:0;background:#f3f6ef;font-weight:700;z-index:1;text-align:left}
+#monthlyScheduleTable th:first-child{background:#263a32;z-index:2}
+#monthlyScheduleTable .shift-off{color:#8b958d}
+#monthlyScheduleTable .shift-code{font-weight:700;color:#24372c}
+</style></head><body>
 <div class="app-shell"><aside class="sidebar" id="sidebar"><a class="brand" href="#"><span class="brand-mark">Y</span><span><strong>CREDIT CONTROL</strong><small>HELPER</small></span></a><div><div class="nav-caption">WORKSPACE</div><nav class="main-nav">
 <button class="nav-item active" data-view="home">▦　Начало</button><button class="nav-item" data-view="systems">◎　Работни системи</button><button class="nav-item" data-view="sql">⌘　SQL инструменти</button><button class="nav-item" data-view="templates">▤　Коментари и шаблони</button><button class="nav-item" data-view="notes">▧　Обща информация</button><button class="nav-item" data-view="robot">◈　Robot</button><button class="nav-item" data-view="whiteflag">◇　WhiteFlag</button><button class="nav-item" data-view="schedule">▣　Работен график</button></nav></div><div class="sidebar-bottom"><i></i> Работна среда<br><small>Credit Control Helper</small>
 <div class="shift-countdown" id="shiftCountdown" aria-live="polite"><div class="shift-countdown-label">Оставащо време от смяната</div><div class="shift-countdown-time" id="shiftCountdownTime">--:--:--</div><div class="shift-countdown-detail" id="shiftCountdownDetail">Зареждане на графика…</div></div></div></aside>
@@ -71,22 +79,18 @@
 <article class="shift-card"><span>☾</span><b>Second Shift</b><strong>13:30 – 22:00</strong><ul><li>CreditLimit Document</li><li>NILA report (събота или неделя вечер)</li><li>FraudAlarm</li><li>CreditLimit KA mail</li><li>Проверка за оставени флагчета</li><li>Garbage reconnection/reactivation според билинг календара</li></ul></article></div>
 <div class="section-heading spaced"><h2>Excel графици</h2></div><div class="panel schedule-panel">
 <p>Графиците са показани един под друг и с по-голяма височина, за да се виждат повече редове и колони. Ако таблицата не се зареди, провери дали имаш достъп до съответния Google Sheet.</p>
-<div class="excel-downloads"><strong>Excel файлове</strong><div class="download-links"><a href="November_2026.xlsx" download>↓ November 2026 – работен график (.xlsx)</a><a href="WF_EXP_RULES_UPDATES.xlsx" download>↓ WF_EXP_RULES_UPDATES – актуални правила (.xlsx)</a></div><p class="helper-note">Работният график и таблицата с WF-exp правилата са отделни Excel файлове. При месечна актуализация заменяй само файла на графика. WF-exp правилата се изтеглят от отделния файл WF_EXP_RULES_UPDATES.xlsx.</p></div>
+<div class="excel-downloads"><strong>Excel файлове</strong><div class="download-links"><a id="monthlyScheduleDownload" href="Schedules/December_2026.xlsx" download>↓ December 2026 – работен график (.xlsx)</a><a href="WF_EXP_RULES_UPDATES.xlsx" download>↓ WF_EXP_RULES_UPDATES – актуални правила (.xlsx)</a></div><p class="helper-note">Месечният график се зарежда автоматично от папка Schedules според текущия месец. Предишните графици се пазят в Schedules/Archive. WF-exp правилата са отделен файл и не се променят при месечна актуализация.</p></div>
 <div class="sheet-frames">
-<section class="sheet-frame november-excel-frame">
-<h3>Актуален работен график – December 2026</h3>
-<p class="helper-note">Графикът се зарежда директно от Google Drive / Google Sheets. При месечна актуализация качи новия файл в Google Drive, отвори го с Google Sheets и замени линка в кода с новия.</p>
-<div class="google-sheet-wrap">
-  <!-- МЕСЕЧНА АКТУАЛИЗАЦИЯ:
-       След като качиш новия график в Google Drive и го отвориш с Google Sheets,
-       копирай линка за вграждане (Embed) и го постави в src по-долу.
-       Не променяй линка в секцията "Архивен график – October 2026". -->
-  <iframe title="Актуален работен график – December 2026"
-    src="https://docs.google.com/spreadsheets/d/1tXaN_0Cez3wPl93pxe1mq7qAVoa97LRz/edit?usp=sharing&ouid=118139578886591461186&rtpof=true&sd=true"
-    loading="lazy" allowfullscreen></iframe>
-</div>
-<details class="archive-details"><summary>Архивен график – November 2026</summary>
-<iframe title="Архивен работен график November 2026" loading="lazy" src="https://docs.google.com/spreadsheets/d/1NJpP4lqnLw5s03Ext2Y0MaylQGvh0j1q/edit?usp=sharing&ouid=118139578886591461186&rtpof=true&sd=true"></iframe>
+<section class="sheet-frame monthly-excel-frame">
+<h3 id="monthlyScheduleHeading">Актуален работен график – December 2026</h3>
+<p class="helper-note">Таблицата по-долу и отброяването в лявото меню използват един и същ Excel файл от папка Schedules.</p>
+<div id="monthlyScheduleStatus" class="helper-note" aria-live="polite">Зареждане на месечния график…</div>
+<div id="monthlyScheduleTable" class="table-scroll"></div>
+<details class="archive-details"><summary>Архивни графици</summary>
+<a href="Schedules/Archive/November_2026.xlsx" download>↓ November 2026 – архивен график (.xlsx)</a>
+</details>
+<details class="archive-details"><summary>Архивен график – October 2026</summary>
+<iframe title="Архивен работен график October 2026" loading="lazy" src="https://docs.google.com/spreadsheets/d/1Q3hWgbh98--00LMjQaqf7JBAnEIJVXHt/edit?usp=sharing&ouid=118139578886591461186&rtpof=true&sd=true"></iframe>
 </details>
 </section>
 <section class="sheet-frame"><h3>WF-exp rules – актуални правила</h3><iframe title="WhiteFlag правила и актуализации" loading="lazy" src="https://docs.google.com/spreadsheets/d/1OFBzGvt_tx3ybsoLUU_kCl4mS4mKOpf_/edit?usp=sharing&ouid=118139578886591461186&rtpof=true&sd=true"></iframe></section>
@@ -101,7 +105,7 @@
 <p class="helper-note">Трите нови правила са добавени към съществуващия файл „WF_EXP_RULES_UPDATES.xlsx“, заедно с всички предишни правила.</p>
 </section>
 </div></div></section>
-<footer>Credit Control Helper </footer></main></div><script>
+<footer>Credit Control Helper · Редизайн с пренесено оригинално съдържание</footer></main></div><script>
 const activeUser=sessionStorage.getItem("cch_user");
 if(!activeUser){window.location.replace("index.html");}
 const nameNode=document.getElementById("loggedUserName");
@@ -110,41 +114,132 @@ if(nameNode)nameNode.textContent=activeUser||"";
 if(avatarNode)avatarNode.textContent=(activeUser||"").trim().split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();
 document.getElementById("logoutButton")?.addEventListener("click",()=>{sessionStorage.removeItem("cch_user");window.location.href="index.html";});
 </script><script src="js/main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
 (function initShiftCountdown(){
- const roster={"Георги":[0,0,2,2,2,2,2,2,0,1,1,1,1,1,1,0,1,1,5,5,0,0,2,0,0,0,0,0,0,0],"Десислава":[1,1,1,1,1,0,0,0,2,2,2,2,2,0,0,0,0,0,0,0,0,0,1,1,5,5,5,0,0,2],"Доменика":[2,0,0,0,0,0,0,0,0,0,3,3,3,0,0,0,2,2,2,2,2,2,0,0,1,1,1,1,1,1],"Радостина":[0,2,0,5,5,1,1,1,1,0,5,5,5,2,2,2,0,0,1,1,0,0,0,2,2,2,2,2,2,0]};
  const user=(sessionStorage.getItem('cch_user')||'').trim();
  const firstName={'Georgi Yanev':'Георги','Desislava Metodieva':'Десислава','Domenika Stoyanova':'Доменика','Radostina Sabeva':'Радостина','Vesela Milusheva':'Весела'}[user];
  const box=document.getElementById('shiftCountdown'),timeNode=document.getElementById('shiftCountdownTime'),detail=document.getElementById('shiftCountdownDetail');
+ const status=document.getElementById('monthlyScheduleStatus'),tableHost=document.getElementById('monthlyScheduleTable');
+ const heading=document.getElementById('monthlyScheduleHeading'),download=document.getElementById('monthlyScheduleDownload');
  if(!box||!timeNode||!detail)return;
- const times={1:['08:30','17:00'],2:['13:30','22:00'],3:['09:30','18:00'],5:['10:00','18:30']};
+ const times={1:['08:30','17:00'],2:['13:30','22:00'],3:['09:30','18:00'],5:['10:00','19:00']};
  const names={1:'Първа смяна',2:'Втора смяна',3:'Трета смяна',5:'Пета смяна'};
+ const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
  const pad=n=>String(n).padStart(2,'0');
- function update(){
-  const now=new Date();
-  if(firstName==='Весела'){
-   const weekday=now.getDay();
-   if(weekday===0||weekday===6){box.classList.add('no-shift');timeNode.textContent='Почивен ден';detail.textContent='Събота и неделя са почивни дни.';return;}
-   box.classList.remove('no-shift');
-   const start=new Date(now);start.setHours(8,0,0,0);const end=new Date(now);end.setHours(17,0,0,0);
-   if(now<start){const sec=Math.floor((start-now)/1000),hh=Math.floor(sec/3600),mm=Math.floor(sec%3600/60),ss=sec%60;timeNode.textContent=pad(hh)+':'+pad(mm)+':'+pad(ss);detail.textContent='Работно време · започва в 08:00 ч.';return;}
-   if(now>=end){timeNode.textContent='Работният ден приключи';detail.textContent='Работно време · 08:00–17:00 ч.';return;}
-   const sec=Math.floor((end-now)/1000),hh=Math.floor(sec/3600),mm=Math.floor(sec%3600/60),ss=sec%60;timeNode.textContent=pad(hh)+':'+pad(mm)+':'+pad(ss);detail.textContent='Оставащо време · край в 17:00 ч.';return;
-  }
-  if(now.getFullYear()!==2026||now.getMonth()!==10){box.classList.add('no-shift');timeNode.textContent='Няма график';detail.textContent='Наличен е графикът за декември 2026 г.';return;}
-  const days=roster[firstName];
-  if(!days){box.classList.add('no-shift');timeNode.textContent='Няма данни';detail.textContent='Няма ред за '+(firstName||'този профил')+' в декемврийския график.';return;}
-  const code=days[now.getDate()-1];
-  if(code===0||code==null){box.classList.add('no-shift');timeNode.textContent='Почивен ден';detail.textContent='Днес няма планирана смяна.';return;}
-  if(code===6){box.classList.add('no-shift');timeNode.textContent='Stand by';detail.textContent='Днес си на Stand by.';return;}
-  if(code==='T'){box.classList.add('no-shift');timeNode.textContent='Training';detail.textContent='Днес си на обучение.';return;}
-  const shift=times[code];if(!shift){box.classList.add('no-shift');timeNode.textContent='Няма смяна';detail.textContent='Непознат код: '+code;return;}
-  box.classList.remove('no-shift');const [h,m]=shift[1].split(':').map(Number);const end=new Date(now);end.setHours(h,m,0,0);
-  if(now>=end){timeNode.textContent='Смяната приключи';detail.textContent=names[code]+' · '+shift[0]+'–'+shift[1];return;}
-  const sec=Math.floor((end-now)/1000),hh=Math.floor(sec/3600),mm=Math.floor(sec%3600/60),ss=sec%60;
-  timeNode.textContent=pad(hh)+':'+pad(mm)+':'+pad(ss);detail.textContent=names[code]+' · край '+shift[1];
+ let loadedMonth='', roster={}, loadError='';
+ function setState(main,sub,noShift=true){
+   box.classList.toggle('no-shift',noShift);
+   timeNode.textContent=main; detail.textContent=sub;
  }
- update();setInterval(update,1000);
+ function renderSchedule(data,year,month){
+   if(!tableHost)return;
+   const daysInMonth=new Date(year,month+1,0).getDate();
+   let out='<table><thead><tr><th>Служител</th>';
+   for(let d=1;d<=daysInMonth;d++)out+='<th>'+d+'</th>';
+   out+='</tr></thead><tbody>';
+   const ordered=['Георги','Десислава','Доменика','Радостина'];
+   ordered.forEach(n=>{
+     if(!data[n])return;
+     out+='<tr><td>'+n+'</td>';
+     for(let d=1;d<=daysInMonth;d++){
+       const v=data[n][d-1];
+       out+='<td class="'+(v===0?'shift-off':'shift-code')+'">'+(v===null||v===undefined?'—':v)+'</td>';
+     }
+     out+='</tr>';
+   });
+   out+='<tr><td>Весела</td>';
+   for(let d=1;d<=daysInMonth;d++){
+     const wd=new Date(year,month,d).getDay();
+     out+='<td class="'+((wd===0||wd===6)?'shift-off':'shift-code')+'">'+((wd===0||wd===6)?'0':'08–17')+'</td>';
+   }
+   out+='</tr></tbody></table>';
+   tableHost.innerHTML=out;
+ }
+ async function loadSchedule(){
+   const now=new Date(),year=now.getFullYear(),month=now.getMonth();
+   const filename=monthNames[month]+'_'+year+'.xlsx';
+   const path='Schedules/'+filename;
+   if(heading)heading.textContent='Актуален работен график – '+monthNames[month]+' '+year;
+   if(download){download.href=path;download.download=filename;download.textContent='↓ '+monthNames[month]+' '+year+' – работен график (.xlsx)';}
+   if(firstName==='Весела'){loadedMonth=year+'-'+month; return;}
+   try{
+     if(!window.XLSX)throw new Error('Не е заредена библиотеката за Excel.');
+     const response=await fetch(path+'?v='+Date.now(),{cache:'no-store'});
+     if(!response.ok)throw new Error('Не е намерен файлът '+filename+' в папка Schedules.');
+     const buffer=await response.arrayBuffer();
+     const workbook=XLSX.read(buffer,{type:'array'});
+     const sheet=workbook.Sheets[workbook.SheetNames[0]];
+     if(!sheet)throw new Error('Excel файлът няма работен лист.');
+     const rawName=cell=>cell&&cell.v!==undefined?String(cell.v).trim():'';
+     const parsed={};
+     const rows={'Георги':5,'Десислава':6,'Доменика':7,'Радостина':8};
+     const rowIndexByName={};
+     for(let r=1;r<=sheet['!ref'].split(':').map(x=>XLSX.utils.decode_cell(x).r)[1]+1;r++){
+       const nm=rawName(sheet[XLSX.utils.encode_cell({r:r-1,c:0})]);
+       if(nm)rowIndexByName[nm]=r-1;
+     }
+     const nameAliases={'Георги':'Георги','Десислава':'Десислава','Десислава ':'Десислава','Доменика':'Доменика','Радостина':'Радостина'};
+     Object.keys(nameAliases).forEach(label=>{
+       const rr=rowIndexByName[label];
+       if(rr===undefined)return;
+       const key=nameAliases[label],days=[];
+       for(let d=1;d<=31;d++){
+         const col=4+d-1, cell=sheet[XLSX.utils.encode_cell({r:1,c:col})];
+         const header=cell?Number(cell.v):NaN;
+         if(header!==d)break;
+         const value=sheet[XLSX.utils.encode_cell({r:rr,c:col})];
+         let code=value?value.v:0;
+         if(typeof code==='string'){code=code.trim();if(code!==''&&!Number.isNaN(Number(code)))code=Number(code);}
+         days.push(code===''?0:code);
+       }
+       parsed[key]=days;
+     });
+     if(!Object.keys(parsed).length)throw new Error('Не открих редовете на служителите в Excel файла.');
+     roster=parsed;loadedMonth=year+'-'+month;loadError='';
+     if(status)status.textContent='Зареден график: '+filename+' · данните се обновяват автоматично.';
+     renderSchedule(roster,year,month);
+   }catch(err){
+     roster={};loadedMonth=year+'-'+month;loadError=err.message;
+     if(status)status.textContent='Неуспешно зареждане: '+err.message+' Провери името и местоположението на файла.';
+     if(tableHost)tableHost.innerHTML='';
+   }
+ }
+ function update(){
+   const now=new Date(),year=now.getFullYear(),month=now.getMonth();
+   if(firstName==='Весела'){
+     const wd=now.getDay();
+     if(wd===0||wd===6){setState('Почивен ден','Събота и неделя са почивни дни.');return;}
+     const start=new Date(now);start.setHours(8,0,0,0);
+     const end=new Date(now);end.setHours(17,0,0,0);
+     if(now<start){const s=Math.floor((start-now)/1000);timeNode.textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);box.classList.remove('no-shift');detail.textContent='Работно време · започва в 08:00 ч.';return;}
+     if(now>=end){setState('Работният ден приключи','Работно време · 08:00–17:00 ч.');return;}
+     const s=Math.floor((end-now)/1000);box.classList.remove('no-shift');timeNode.textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);detail.textContent='Оставащо време · край в 17:00 ч.';return;
+   }
+   if(loadedMonth!==year+'-'+month){setState('Зареждане…','Чакай, зареждаме графика за текущия месец.');return;}
+   if(loadError){setState('Няма график',loadError);return;}
+   const days=roster[firstName];
+   if(!days){setState('Няма данни','Няма ред за '+(firstName||'този профил')+' в графика.');return;}
+   const code=days[now.getDate()-1];
+   if(code===0||code===null||code===undefined){setState('Почивен ден','Днес няма планирана смяна.');return;}
+   if(code===6){setState('Stand by','Днес си на Stand by.');return;}
+   if(code==='T'||code==='t'){setState('Training','Днес си на обучение.');return;}
+   const shift=times[code];
+   if(!shift){setState('Няма смяна','Непознат код в графика: '+code);return;}
+   const [sh,sm]=shift[0].split(':').map(Number),[eh,em]=shift[1].split(':').map(Number);
+   const start=new Date(now);start.setHours(sh,sm,0,0);
+   const end=new Date(now);end.setHours(eh,em,0,0);
+   box.classList.remove('no-shift');
+   if(now<start){const s=Math.floor((start-now)/1000);timeNode.textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);detail.textContent=names[code]+' · започва '+shift[0];return;}
+   if(now>=end){setState('Смяната приключи',names[code]+' · '+shift[0]+'–'+shift[1]);return;}
+   const s=Math.floor((end-now)/1000);timeNode.textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);detail.textContent=names[code]+' · край '+shift[1];
+ }
+ loadSchedule().then(()=>update());
+ setInterval(()=>{
+   const now=new Date(),key=now.getFullYear()+'-'+now.getMonth();
+   if(loadedMonth!==key)loadSchedule().then(update);
+   update();
+ },1000);
 })();
 </script>
 <script>
