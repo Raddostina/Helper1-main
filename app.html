@@ -78,12 +78,12 @@
 <article class="shift-card"><span>◷</span><b>През деня</b><strong>09:00 – 18:00</strong><ul><li>Night FraudAlarm</li><li>Запазване на termination файла</li><li>Non-active</li><li>Lost-stolen</li><li>ALL mail 22:00–09:00</li><li>Warning-all след load в 15:30</li><li>FraudAlarm</li></ul></article>
 <article class="shift-card"><span>☾</span><b>Second Shift</b><strong>13:30 – 22:00</strong><ul><li>CreditLimit Document</li><li>NILA report (събота или неделя вечер)</li><li>FraudAlarm</li><li>CreditLimit KA mail</li><li>Проверка за оставени флагчета</li><li>Garbage reconnection/reactivation според билинг календара</li></ul></article></div>
 <div class="section-heading spaced"><h2>Excel графици</h2></div><div class="panel schedule-panel">
-<p>Графиците са показани един под друг и с по-голяма височина, за да се виждат повече редове и колони. Ако таблицата не се зареди, провери дали имаш достъп до съответния Google Sheet.</p>
-<div class="excel-downloads"><strong>Excel файлове</strong><div class="download-links"><a href="WF_EXP_RULES_UPDATES.xlsx" download>↓ WF_EXP_RULES_UPDATES – актуални правила (.xlsx)</a></div><p class="helper-note">Месечният график се визуализира директно от Google Sheets. При нов месец качи Excel файла в Google Drive, отвори го с Google Sheets и смени само линка към актуалната таблица в настройката MONTHLY_SHEET_URL в app.html. Отброяването използва данните от същия Google Sheet.</p></div>
+<p></p>
+<div class="excel-downloads"><strong>Excel файлове</strong><div class="download-links"><a href="WF_EXP_RULES_UPDATES.xlsx" download>↓ WF_EXP_RULES_UPDATES – актуални правила (.xlsx)</a></div><p class="helper-note"></p></div>
 <div class="sheet-frames">
 <section class="sheet-frame monthly-excel-frame">
 <h3 id="monthlyScheduleHeading">Актуален работен график – December 2026</h3>
-<p class="helper-note">Оригиналният изглед на Google Sheets. Данните от тази таблица се използват и за отброяването на смените.</p>
+
 <div id="monthlyScheduleStatus" class="helper-note" aria-live="polite">Зареждане на графика от Google Sheets…</div>
 <div class="google-sheet-wrap"><iframe title="Актуален работен график – December 2026" loading="lazy" allowfullscreen src="https://docs.google.com/spreadsheets/d/1tXaN_0Cez3wPl93pxe1mq7qAVoa97LRz/edit?usp=sharing&ouid=118139578886591461186&rtpof=true&sd=true"></iframe></div>
 <details class="archive-details"><summary>Архивен график – October 2026</summary>
@@ -99,7 +99,7 @@
 <tr><td>PORT-IN</td><td>нов</td><td>с повече от една карта (или има други активни услуги)</td><td>—</td><td>2 месечни такси предплата</td><td>—</td></tr>
 <tr><td>successful close col case</td><td>шест месеца нов живот в мрежата</td><td>всяка</td><td>—</td><td>разглеждаме го стандартно – не важат ограничения</td><td>—</td></tr>
 </tbody></table></div>
-<p class="helper-note">Трите нови правила са добавени към съществуващия файл „WF_EXP_RULES_UPDATES.xlsx“, заедно с всички предишни правила.</p>
+
 </section>
 </div></div></section>
 <footer>Credit Control Helper · Редизайн с пренесено оригинално съдържание</footer></main></div><script>
@@ -120,9 +120,9 @@ document.getElementById("logoutButton")?.addEventListener("click",()=>{sessionSt
  const heading=document.getElementById('monthlyScheduleHeading');
  if(!box||!timeNode||!detail)return;
 
- // МЕСЕЧНА АКТУАЛИЗАЦИЯ: смени само този линк с новия Google Sheets линк.
+ 
  const MONTHLY_SHEET_URL='https://docs.google.com/spreadsheets/d/1tXaN_0Cez3wPl93pxe1mq7qAVoa97LRz/edit?usp=sharing&ouid=118139578886591461186&rtpof=true&sd=true';
- // Името на таба (долната страница в Google Sheets). При нов месец обикновено сменяй и него, ако табът е с друго име.
+
  const MONTHLY_SHEET_TAB='December_2026';
 
  const times={1:['08:30','17:00'],2:['13:30','22:00'],3:['09:30','18:00'],5:['10:00','19:00']};
