@@ -123,7 +123,7 @@ document.getElementById("logoutButton")?.addEventListener("click",()=>{sessionSt
  const status=document.getElementById('monthlyScheduleStatus'),tableHost=document.getElementById('monthlyScheduleTable');
  const heading=document.getElementById('monthlyScheduleHeading'),download=document.getElementById('monthlyScheduleDownload');
  if(!box||!timeNode||!detail)return;
- const times={1:['08:30','17:00'],2:['13:30','22:00'],3:['09:30','18:00'],5:['10:00','19:00']};
+ const times={1:['08:30','17:00'],2:['13:30','22:00'],3:['09:30','18:00'],5:['10:00','18:300']};
  const names={1:'Първа смяна',2:'Втора смяна',3:'Трета смяна',5:'Пета смяна'};
  const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
  const pad=n=>String(n).padStart(2,'0');
