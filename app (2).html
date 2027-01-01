@@ -1,0 +1,288 @@
+<!doctype html><html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#202b2b"><title>Credit Control Helper</title><link rel="stylesheet" href="css/style.css"><style>.logout-button{border:1px solid #dce3d9;background:#fff;color:#344238;border-radius:9px;padding:7px 10px;font:inherit;font-size:12px;cursor:pointer}.logout-button:hover{background:#f1f5eb;border-color:#b5e61d}@media(max-width:600px){.logout-button{padding:6px 8px}.user-name{display:none}}</style>
+<style>
+.personal-notes-section{margin:26px 0 30px}
+.personal-notes-heading{align-items:center;gap:12px;flex-wrap:wrap}
+.personal-notes-private{font-size:11px;color:#58751b;background:#f0f5e4;border:1px solid #e1ebc8;border-radius:999px;padding:7px 11px;white-space:nowrap}
+.personal-notes-composer{background:#fff;border:1px solid #e1e7de;border-radius:15px;padding:15px;box-shadow:0 7px 22px #1e30200a}
+.personal-notes-composer textarea{width:100%;min-height:74px;resize:vertical;border:1px solid #e1e7de;border-radius:10px;padding:12px;font:inherit;font-size:13px;color:#26332b;outline:none;background:#fbfcfa}
+.personal-notes-composer textarea:focus,.personal-notes-composer select:focus{border-color:#a6ce37;box-shadow:0 0 0 3px #b5e61d24}
+.personal-notes-compose-actions{display:flex;align-items:center;gap:9px;margin-top:10px;flex-wrap:wrap}
+.personal-notes-compose-actions select{border:1px solid #dce3d9;border-radius:9px;padding:8px 10px;background:#fff;color:#344238;font:inherit;font-size:12px}
+.note-color-label{font-size:12px;color:#758078}
+.personal-note-add{margin-left:auto;border:0;border-radius:9px;background:#b5e61d;color:#202b2b;padding:9px 14px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.personal-note-add:hover{filter:brightness(.96)}
+.personal-notes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:14px}
+.personal-sticky-note{min-width:0;min-height:150px;border:1px solid #e4e6d8;border-radius:13px;padding:13px;display:flex;flex-direction:column;gap:9px;box-shadow:0 5px 16px #1e30200a}
+.personal-sticky-note.note-yellow{background:#fff5c7}.personal-sticky-note.note-green{background:#e6f2dc}.personal-sticky-note.note-pink{background:#fbe5eb}.personal-sticky-note.note-blue{background:#e3effa}
+.personal-sticky-note textarea{width:100%;min-height:85px;flex:1;resize:vertical;border:0;background:transparent;color:#26332b;font:inherit;font-size:13px;line-height:1.5;outline:none;padding:0}
+.personal-note-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#68736a;font-size:10px}
+.personal-note-delete{border:0;background:transparent;color:#68736a;cursor:pointer;padding:3px 5px;border-radius:6px;font:inherit;font-size:11px}
+.personal-note-delete:hover{background:#ffffff80;color:#9b3030}
+.personal-notes-empty{grid-column:1/-1;border:1px dashed #dce3d9;border-radius:12px;padding:22px;text-align:center;color:#758078;font-size:12px;background:#ffffff80}
+.personal-notes-footnote{margin:9px 2px 0;color:#879188;font-size:10px}
+@media(max-width:900px){.personal-notes-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.personal-notes-grid{grid-template-columns:1fr}.personal-notes-compose-actions{align-items:stretch}.personal-note-add{width:100%;margin-left:0}.personal-notes-private{white-space:normal}}
+</style>
+
+<style>.shift-countdown{margin-top:12px;padding:11px 10px;background:#2b3933;border:1px solid #405047;border-radius:10px}.shift-countdown-label{font-size:10px;color:#bdc9bf;line-height:1.35}.shift-countdown-time{font-size:22px;font-weight:800;letter-spacing:.04em;color:#b5e61d;font-variant-numeric:tabular-nums;margin:3px 0}.shift-countdown-detail{font-size:10px;color:#aab8ae;line-height:1.4}.shift-countdown.no-shift .shift-countdown-time{font-size:14px;color:#d8e0da;letter-spacing:0}@media(max-width:680px){.shift-countdown{display:none}}</style>\n<style>
+#monthlyScheduleTable table{border-collapse:collapse;min-width:100%;font-size:11px;background:#fff}
+#monthlyScheduleTable th,#monthlyScheduleTable td{border:1px solid #e1e7de;padding:6px 7px;text-align:center;white-space:nowrap}
+#monthlyScheduleTable th{background:#263a32;color:#fff;position:sticky;top:0}
+#monthlyScheduleTable td:first-child,#monthlyScheduleTable th:first-child{position:sticky;left:0;background:#f3f6ef;font-weight:700;z-index:1;text-align:left}
+#monthlyScheduleTable th:first-child{background:#263a32;z-index:2}
+#monthlyScheduleTable .shift-off{color:#8b958d}
+#monthlyScheduleTable .shift-code{font-weight:700;color:#24372c}
+</style></head><body>
+<div class="app-shell"><aside class="sidebar" id="sidebar"><a class="brand" href="#"><span class="brand-mark">Y</span><span><strong>CREDIT CONTROL</strong><small>HELPER</small></span></a><div><div class="nav-caption">WORKSPACE</div><nav class="main-nav">
+<button class="nav-item active" data-view="home">▦　Начало</button><button class="nav-item" data-view="systems">◎　Работни системи</button><button class="nav-item" data-view="sql">⌘　SQL инструменти</button><button class="nav-item" data-view="templates">▤　Коментари и шаблони</button><button class="nav-item" data-view="notes">▧　Обща информация</button><button class="nav-item" data-view="robot">◈　Robot</button><button class="nav-item" data-view="whiteflag">◇　WhiteFlag</button><button class="nav-item" data-view="schedule">▣　Работен график</button></nav></div><div class="sidebar-bottom"><i></i> Работна среда<br><small>Credit Control Helper</small>
+<div class="shift-countdown" id="shiftCountdown" aria-live="polite"><div class="shift-countdown-label">Оставащо време от смяната</div><div class="shift-countdown-time" id="shiftCountdownTime">--:--:--</div><div class="shift-countdown-detail" id="shiftCountdownDetail">Зареждане на графика…</div></div></div></aside>
+<main class="main-area"><header class="topbar"><button class="mobile-menu" id="mobileMenu">☰</button><div class="breadcrumb">Workspace　/　<strong id="breadcrumbName">Начало</strong></div><div class="topbar-right"><span id="clock"></span><span class="user-name" id="loggedUserName"></span><span class="user-avatar" id="loggedUserAvatar">CC</span><button type="button" id="logoutButton" class="logout-button" title="Изход" aria-label="Изход">Изход</button></div></header>
+<section class="view active" id="view-home"><div class="welcome-row"><div><p class="eyebrow">CREDIT CONTROL WORKSPACE</p><h1>Добре дошла! 👋</h1><p class="subtitle">Всичко необходимо за ежедневната работа — подредено на едно място.</p></div><div class="date-card" id="todayDate"></div></div>
+<div class="search-row"><label class="search-box">⌕ <input id="globalSearch" placeholder="Търси система, SQL заявка или шаблон..."></label><button class="primary-btn" data-view-link="systems">Всички инструменти ↗</button></div>
+<div class="section-heading"><div><h2>Бърз достъп</h2><p>Основните инструменти в ежедневната работа</p></div></div><div class="feature-grid">
+<button class="feature-card" data-view-link="systems"><span class="feature-icon">◎</span><strong>Работни системи</strong><small>18 директни работни линка</small></button><button class="feature-card" data-view-link="sql"><span class="feature-icon">⌘</span><strong>SQL инструменти</strong><small>Оригиналните заявки и бази</small></button><button class="feature-card" data-view-link="templates"><span class="feature-icon">▤</span><strong>Коментари и шаблони</strong><small>Оригиналните готови текстове</small></button><button class="feature-card" data-view-link="notes"><span class="feature-icon">▧</span><strong>Обща информация</strong><small>Работни коментари</small></button><button class="feature-card" data-view-link="robot"><span class="feature-icon">◈</span><strong>Robot</strong><small>Daily Steps и логики</small></button><button class="feature-card" data-view-link="whiteflag"><span class="feature-icon">◇</span><strong>WhiteFlag</strong><small>Проверки и правила</small></button><button class="feature-card" data-view-link="schedule"><span class="feature-icon">▣</span><strong>Работен график</strong><small>Смени и Excel графици</small></button></div>
+<section class="personal-notes-section" aria-labelledby="personalNotesTitle">
+  <div class="section-heading spaced personal-notes-heading">
+    <div><h2 id="personalNotesTitle">Моите Sticky Notes</h2><p>Лични бележки за текущия профил</p></div>
+    <span class="personal-notes-private">Само за избрания профил</span>
+  </div>
+  <div class="personal-notes-composer">
+    <textarea id="personalNoteInput" rows="3" placeholder="Напиши си бележка, напомняне или задача..."></textarea>
+    <div class="personal-notes-compose-actions">
+      <label class="note-color-label" for="personalNoteColor">Цвят</label>
+      <select id="personalNoteColor" aria-label="Цвят на бележката">
+        <option value="yellow">Жълт</option><option value="green">Зелен</option><option value="pink">Розов</option><option value="blue">Син</option>
+      </select>
+      <button type="button" class="personal-note-add" id="addPersonalNote">+ Добави бележка</button>
+    </div>
+  </div>
+  <div class="personal-notes-grid" id="personalNotesGrid" aria-live="polite"></div>
+  <p class="personal-notes-footnote" id="personalNotesStatus">Бележките се запазват автоматично на този компютър за избрания профил.</p>
+</section>
+<div class="section-heading spaced"><div><h2>Ден за билинг</h2><p>Избор на дата</p></div></div><div class="panel"><div class="day-options" id="billingDays"><button>1</button><button>5</button><button>10</button><button>15</button><button>18</button><button>20</button><button>25</button></div><p class="helper-note">Маркирай съответния ден за билинг.</p><div class="billing-robot-note"><span class="robot-note-icon">◈</span><div><strong>Работа на робота през дните за билинг</strong><p>Роботът изпълнява специфичните действия автоматично. Не е необходимо да извършваме ръчни действия по тези задачи.</p></div></div></div></section>
+
+<section class="view" id="view-systems"><div class="page-heading"><p class="eyebrow">WORKSPACE</p><h1>Работни системи</h1><p class="subtitle">Директни връзки към оригиналните работни платформи.</p></div><label class="search-box page-search">⌕ <input class="local-search" placeholder="Филтрирай системите..."></label><div class="system-grid" id="systemsGrid"></div></section>
+
+<section class="view" id="view-sql"><div class="page-heading"><p class="eyebrow">DATABASE TOOLS</p><h1>SQL инструменти</h1><p class="subtitle">Оригинални SQL проверки и информация за използваните бази.</p></div><label class="search-box page-search">⌕ <input class="local-search" placeholder="Търси SQL заявка..."></label><div class="sql-list" id="sqlList"></div></section>
+
+<section class="view" id="view-templates"><div class="page-heading"><p class="eyebrow">COMMUNICATION</p><h1>Коментари и шаблони</h1><p class="subtitle">Оригиналните текстове от стария инструмент — с копиране с един бутон.</p></div><div id="templateSections"></div></section>
+
+<section class="view" id="view-notes"><div class="page-heading"><p class="eyebrow">REFERENCE</p><h1>Обща информация и коментари</h1><p class="subtitle">Работни бележки от оригиналната страница.</p></div><div class="panel" id="generalNotes"></div></section>
+
+<section class="view" id="view-robot"><div class="page-heading"><p class="eyebrow">WORKFLOW</p><h1>Robot</h1><p class="subtitle">Оригинални дневни стъпки и правила.</p></div><div class="section-heading"><h2>Robot Daily Steps</h2></div><div class="steps-grid" id="robotSteps"></div><div class="section-heading spaced"><h2>Robot Rules</h2></div><div class="simple-grid"><button class="simple-card popup" data-popup="windowpopup4.html"><span class="feature-icon">✓</span><b>YES LOGIC</b><small>Отвори оригиналните указания</small></button><button class="simple-card popup" data-popup="windowpopup5.html"><span class="feature-icon">!</span><b>NO LOGIC</b><small>Отвори оригиналните указания</small></button></div></section>
+
+<section class="view" id="view-whiteflag"><div class="page-heading"><p class="eyebrow">CHECKS & RULES</p><h1>WhiteFlag</h1><p class="subtitle">Оригинални проверки, бележки и правила.</p></div><div class="simple-grid"><button class="simple-card popup" data-popup="windowpopup.html"><span class="feature-icon">◇</span><b>WhiteFlag Check — ЕГН / Булстат</b><small>Отвори оригиналната бележка</small></button><button class="simple-card popup" data-popup="windowpopup2.html"><span class="feature-icon">◇</span><b>WhiteFlag Check — Бюджет Булстат</b><small>Отвори оригиналната бележка</small></button><button class="simple-card popup" data-popup="windowpopup6.html"><span class="feature-icon">◇</span><b>WhiteFlag Rules</b><small>Отвори оригиналните правила</small></button><button class="simple-card popup" data-popup="windowpopup3.html"><span class="feature-icon">▤</span><b>Credit Limit Change</b><small>Отвори оригиналната бележка</small></button></div></section>
+
+<section class="view" id="view-schedule"><div class="page-heading"><p class="eyebrow">DAILY WORK</p><h1>Работен график</h1><p class="subtitle">Оригиналните задачи по смени и Excel графици.</p></div><div class="shift-grid">
+<article class="shift-card"><span>☀</span><b>First Shift</b><strong>08:30 – 09:00</strong><ul><li>NPMT check → BPA/ATM</li><li>Clear NPMT</li><li>Recalculation</li><li>Garbage tag (reconnection/reactivation/storn)</li><li>Report (warning-new; barring)</li><li>Мейли от предходната вечер и нощни аларми</li><li>Обработени заявки от E-shop</li></ul></article>
+<article class="shift-card"><span>◷</span><b>През деня</b><strong>09:00 – 18:00</strong><ul><li>Night FraudAlarm</li><li>Запазване на termination файла</li><li>Non-active</li><li>Lost-stolen</li><li>ALL mail 22:00–09:00</li><li>Warning-all след load в 15:30</li><li>FraudAlarm</li></ul></article>
+<article class="shift-card"><span>☾</span><b>Second Shift</b><strong>13:30 – 22:00</strong><ul><li>CreditLimit Document</li><li>NILA report (събота или неделя вечер)</li><li>FraudAlarm</li><li>CreditLimit KA mail</li><li>Проверка за оставени флагчета</li><li>Garbage reconnection/reactivation според билинг календара</li></ul></article></div>
+<div class="section-heading spaced"><h2>Excel графици</h2></div><div class="panel schedule-panel">
+
+<div class="excel-downloads"><strong>Excel файлове</strong><div class="download-links"><a id="monthlyScheduleDownload" href="Schedules/December_2026.xlsx" download>↓ December 2026 – работен график (.xlsx)</a><a href="WF_EXP_RULES_UPDATES.xlsx" download>↓ WF_EXP_RULES_UPDATES – актуални правила (.xlsx)</a></div><p class="helper-note"></p></div>
+<div class="sheet-frames">
+<section class="sheet-frame monthly-excel-frame">
+<h3 id="monthlyScheduleHeading">Актуален работен график – January 2027</h3>
+
+<div class="google-sheet-wrap"><iframe title="Актуален работен график – January 2027" loading="lazy" allowfullscreen src="https://docs.google.com/spreadsheets/d/1jvcmlQEIHcnU4OUcb3guJv865BJBrsTA/edit?usp=sharing&ouid=118139578886591461186&rtpof=true&sd=true"></iframe></div>
+<div id="monthlyScheduleTable" class="table-scroll"></div>
+<details class="archive-details"><summary>Архивни графици</summary>
+<a href="Schedules/Archive/December_2026.xlsx" download>↓ December 2026 – архивен график (.xlsx)</a>
+</details>
+
+<iframe title="Архивен работен график December 2026" loading="lazy" src="https://docs.google.com/spreadsheets/d/1tXaN_0Cez3wPl93pxe1mq7qAVoa97LRz/edit?usp=sharing&ouid=118139578886591461186&rtpof=true&sd=true"></iframe>
+</details>
+</section>
+<section class="sheet-frame"><h3>WF-exp rules – актуални правила</h3><iframe title="WhiteFlag правила и актуализации" loading="lazy" src="https://docs.google.com/spreadsheets/d/1OFBzGvt_tx3ybsoLUU_kCl4mS4mKOpf_/edit?usp=sharing&ouid=118139578886591461186&rtpof=true&sd=true"></iframe></section>
+</div>
+<section class="wf-rules-preview">
+<h3>Нови правила за WF-exp rules</h3>
+<div class="table-scroll"><table><thead><tr><th>тип клиент</th><th>живот в мрежата</th><th>тип сделка</th><th>сума</th><th>отговор</th><th>детайли</th></tr></thead><tbody>
+<tr><td>PORT-IN</td><td>нов</td><td>с една карта (и няма други активни услуги)</td><td>—</td><td>Да не се изисква предплата</td><td>—</td></tr>
+<tr><td>PORT-IN</td><td>нов</td><td>с повече от една карта (или има други активни услуги)</td><td>—</td><td>2 месечни такси предплата</td><td>—</td></tr>
+<tr><td>successful close col case</td><td>шест месеца нов живот в мрежата</td><td>всяка</td><td>—</td><td>разглеждаме го стандартно – не важат ограничения</td><td>—</td></tr>
+</tbody></table></div>
+
+</section>
+</div></div></section>
+<footer>Credit Control Helper · Редизайн с пренесено оригинално съдържание</footer></main></div><script>
+const activeUser=sessionStorage.getItem("cch_user");
+if(!activeUser){window.location.replace("index.html");}
+const nameNode=document.getElementById("loggedUserName");
+const avatarNode=document.getElementById("loggedUserAvatar");
+if(nameNode)nameNode.textContent=activeUser||"";
+if(avatarNode)avatarNode.textContent=(activeUser||"").trim().split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();
+document.getElementById("logoutButton")?.addEventListener("click",()=>{sessionStorage.removeItem("cch_user");window.location.href="index.html";});
+</script><script src="js/main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+(function initShiftCountdown(){
+ const user=(sessionStorage.getItem('cch_user')||'').trim();
+ const firstName={'Georgi Yanev':'Георги','Desislava Metodieva':'Десислава','Domenika Stoyanova':'Доменика','Radostina Sabeva':'Радостина','Vesela Milusheva':'Весела'}[user];
+ const box=document.getElementById('shiftCountdown'),timeNode=document.getElementById('shiftCountdownTime'),detail=document.getElementById('shiftCountdownDetail');
+ const status=document.getElementById('monthlyScheduleStatus'),tableHost=document.getElementById('monthlyScheduleTable');
+ const heading=document.getElementById('monthlyScheduleHeading'),download=document.getElementById('monthlyScheduleDownload');
+ if(!box||!timeNode||!detail)return;
+ const times={1:['08:30','17:00'],2:['13:30','22:00'],3:['09:30','18:00'],4:['09:00','17:30'],5:['10:00','18:30']};
+ const names={1:'Първа смяна',2:'Втора смяна',3:'Трета смяна',4:'Четвърта смяна',5:'Пета смяна'};
+ const MONTHLY_SHEET_ID='1jvcmlQEIHcnU4OUcb3guJv865BJBrsTA';
+ const MONTHLY_SHEET_GID='0';
+ const MONTHLY_SHEET_URL='https://docs.google.com/spreadsheets/d/'+MONTHLY_SHEET_ID+'/edit?gid='+MONTHLY_SHEET_GID;
+ const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
+ const pad=n=>String(n).padStart(2,'0');
+ let loadedMonth='', roster={}, loadError='';
+ function setState(main,sub,noShift=true){
+   box.classList.toggle('no-shift',noShift);
+   timeNode.textContent=main; detail.textContent=sub;
+ }
+ function renderSchedule(data,year,month){
+   if(!tableHost)return;
+   const daysInMonth=new Date(year,month+1,0).getDate();
+   let out='<table><thead><tr><th>Служител</th>';
+   for(let d=1;d<=daysInMonth;d++)out+='<th>'+d+'</th>';
+   out+='</tr></thead><tbody>';
+   const ordered=['Георги','Десислава','Доменика','Радостина'];
+   ordered.forEach(n=>{
+     if(!data[n])return;
+     out+='<tr><td>'+n+'</td>';
+     for(let d=1;d<=daysInMonth;d++){
+       const v=data[n][d-1];
+       out+='<td class="'+(v===0?'shift-off':'shift-code')+'">'+(v===null||v===undefined?'—':v)+'</td>';
+     }
+     out+='</tr>';
+   });
+   out+='<tr><td>Весела</td>';
+   for(let d=1;d<=daysInMonth;d++){
+     const wd=new Date(year,month,d).getDay();
+     out+='<td class="'+((wd===0||wd===6)?'shift-off':'shift-code')+'">'+((wd===0||wd===6)?'0':'08–17')+'</td>';
+   }
+   out+='</tr></tbody></table>';
+   tableHost.innerHTML=out;
+ }
+ function parseCsv(text){
+   const rows=[];let row=[],value='',quoted=false;
+   for(let i=0;i<text.length;i++){
+     const ch=text[i],next=text[i+1];
+     if(ch==='"'&&quoted&&next==='"'){value+='"';i++;}
+     else if(ch==='"'){quoted=!quoted;}
+     else if(ch===','&&!quoted){row.push(value);value='';}
+     else if((ch==='\\n'||ch==='\\r')&&!quoted){
+       if(ch==='\\r'&&next==='\\n')i++;
+       row.push(value);if(row.some(x=>x.trim()!==''))rows.push(row);
+       row=[];value='';
+     }else value+=ch;
+   }
+   row.push(value);if(row.some(x=>x.trim()!==''))rows.push(row);
+   return rows;
+ }
+ async function loadSchedule(){
+   const now=new Date(),year=now.getFullYear(),month=now.getMonth();
+   const sheetUrl='https://docs.google.com/spreadsheets/d/'+MONTHLY_SHEET_ID+'/export?format=csv&gid='+MONTHLY_SHEET_GID;
+   if(heading)heading.textContent='Актуален работен график – '+monthNames[month]+' '+year;
+   if(download){download.href=MONTHLY_SHEET_URL;download.removeAttribute('download');download.textContent='↓ Отвори актуалния график в Google Sheets';}
+   if(firstName==='Весела'){loadedMonth=year+'-'+month;return;}
+   try{
+     const response=await fetch(sheetUrl+'&v='+Date.now(),{cache:'no-store'});
+     if(!response.ok)throw new Error('Google Sheets не върна графика. Провери достъпа до файла.');
+     const csv=await response.text();
+     if(/<!doctype html|<html/i.test(csv))throw new Error('Графикът не е публично достъпен за четене. В Google Sheets избери Споделяне → Всеки с връзката → Преглеждащ.');
+     const rows=parseCsv(csv);
+     if(rows.length<5)throw new Error('Не успях да разчета таблицата в Google Sheets.');
+     const header=rows[1]||[];
+     const parsed={};
+     const accepted=['Георги','Десислава','Доменика','Радостина'];
+     rows.forEach((row,index)=>{
+       if(index<2)return;
+       const name=(row[0]||'').trim();
+       if(!accepted.includes(name))return;
+       const days=[];
+       for(let d=1;d<=31;d++){
+         const col=4+d-1;
+         const dayHeader=String(header[col]??'').trim();
+         if(Number(dayHeader)!==d)break;
+         let code=String(row[col]??'').trim();
+         if(code!==''&&!Number.isNaN(Number(code)))code=Number(code);
+         days.push(code===''?0:code);
+       }
+       if(days.length)parsed[name]=days;
+     });
+     if(!Object.keys(parsed).length)throw new Error('Не открих редовете Георги, Десислава, Доменика и Радостина. Провери структурата на листа.');
+     roster=parsed;loadedMonth=year+'-'+month;loadError='';
+     if(status)status.textContent='Зареден график от Google Sheets · данните се обновяват автоматично.';
+     renderSchedule(roster,year,month);
+   }catch(err){
+     roster={};loadedMonth=year+'-'+month;loadError=err.message;
+     if(status)status.textContent='Неуспешно зареждане: '+err.message;
+     if(tableHost)tableHost.innerHTML='';
+   }
+ }
+ function update(){
+   const now=new Date(),year=now.getFullYear(),month=now.getMonth();
+   if(firstName==='Весела'){
+     const wd=now.getDay();
+     if(wd===0||wd===6){setState('Почивен ден','Събота и неделя са почивни дни.');return;}
+     const start=new Date(now);start.setHours(8,0,0,0);
+     const end=new Date(now);end.setHours(17,0,0,0);
+     if(now<start){const s=Math.floor((start-now)/1000);timeNode.textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);box.classList.remove('no-shift');detail.textContent='Работно време · започва в 08:00 ч.';return;}
+     if(now>=end){setState('Работният ден приключи','Работно време · 08:00–17:00 ч.');return;}
+     const s=Math.floor((end-now)/1000);box.classList.remove('no-shift');timeNode.textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);detail.textContent='Оставащо време · край в 17:00 ч.';return;
+   }
+   if(loadedMonth!==year+'-'+month){setState('Зареждане…','Чакай, зареждаме графика за текущия месец.');return;}
+   if(loadError){setState('Няма график',loadError);return;}
+   const days=roster[firstName];
+   if(!days){setState('Няма данни','Няма ред за '+(firstName||'този профил')+' в графика.');return;}
+   const code=days[now.getDate()-1];
+   if(code===0||code===null||code===undefined){setState('Почивен ден','Днес няма планирана смяна.');return;}
+   if(code===6){setState('Stand by','Днес си на Stand by.');return;}
+   if(code==='T'||code==='t'){setState('Training','Днес си на обучение.');return;}
+   const shift=times[code];
+   if(!shift){setState('Няма смяна','Непознат код в графика: '+code);return;}
+   const [sh,sm]=shift[0].split(':').map(Number),[eh,em]=shift[1].split(':').map(Number);
+   const start=new Date(now);start.setHours(sh,sm,0,0);
+   const end=new Date(now);end.setHours(eh,em,0,0);
+   box.classList.remove('no-shift');
+   if(now<start){const s=Math.floor((end-now)/1000);timeNode.textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);detail.textContent=names[code]+' · '+shift[0]+'–'+shift[1];return;}
+   if(now>=end){setState('Смяната приключи',names[code]+' · '+shift[0]+'–'+shift[1]);return;}
+   const s=Math.floor((end-now)/1000);timeNode.textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);detail.textContent=names[code]+' · край '+shift[1];
+ }
+ loadSchedule().then(()=>update());
+ setInterval(()=>{
+   const now=new Date(),key=now.getFullYear()+'-'+now.getMonth();
+   if(loadedMonth!==key)loadSchedule().then(update);
+   update();
+ },1000);
+})();
+</script>
+<script>
+(function initPersonalStickyNotes(){
+  const user=(sessionStorage.getItem('cch_user')||'').trim();
+  if(!user) return;
+  const slug=user.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
+  const storageKey='cch_sticky_notes_'+slug;
+  const input=document.getElementById('personalNoteInput');
+  const color=document.getElementById('personalNoteColor');
+  const add=document.getElementById('addPersonalNote');
+  const grid=document.getElementById('personalNotesGrid');
+  const status=document.getElementById('personalNotesStatus');
+  if(!input||!color||!add||!grid) return;
+  let notes=[];
+  try{notes=JSON.parse(localStorage.getItem(storageKey)||'[]');if(!Array.isArray(notes))notes=[];}catch(e){notes=[];}
+  const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(notes));if(status)status.textContent='Запазено автоматично за '+user+' на този компютър.';}catch(e){if(status)status.textContent='Неуспешно запазване. Провери свободното място в браузъра.';}};
+  const render=()=>{
+    grid.replaceChildren();
+    if(!notes.length){const empty=document.createElement('div');empty.className='personal-notes-empty';empty.textContent='Все още нямаш бележки. Добави първата си бележка от полето по-горе.';grid.appendChild(empty);return;}
+    notes.forEach(note=>{
+      const card=document.createElement('article');card.className='personal-sticky-note note-'+(note.color||'yellow');
+      const area=document.createElement('textarea');area.value=note.text||'';area.setAttribute('aria-label','Текст на бележката');area.placeholder='Твоята бележка...';
+      area.addEventListener('input',()=>{note.text=area.value;note.updatedAt=new Date().toISOString();save();});
+      const meta=document.createElement('div');meta.className='personal-note-meta';
+      const date=document.createElement('span');date.textContent='Създадена: '+(note.createdAt?new Date(note.createdAt).toLocaleString('bg-BG',{dateStyle:'short',timeStyle:'short'}):'');
+      const del=document.createElement('button');del.type='button';del.className='personal-note-delete';del.textContent='Изтрий';del.addEventListener('click',()=>{notes=notes.filter(n=>n.id!==note.id);save();render();});
+      meta.append(date,del);card.append(area,meta);grid.appendChild(card);
+    });
+  };
+  add.addEventListener('click',()=>{const text=input.value.trim();if(!text){input.focus();return;}notes.unshift({id:(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+'_'+Math.random().toString(36).slice(2),text,color:color.value,createdAt:new Date().toISOString()});save();render();input.value='';input.focus();});
+  render();
+})();
+</script>
+</body></html>
