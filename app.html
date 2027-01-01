@@ -123,8 +123,11 @@ document.getElementById("logoutButton")?.addEventListener("click",()=>{sessionSt
  const status=document.getElementById('monthlyScheduleStatus'),tableHost=document.getElementById('monthlyScheduleTable');
  const heading=document.getElementById('monthlyScheduleHeading'),download=document.getElementById('monthlyScheduleDownload');
  if(!box||!timeNode||!detail)return;
- const times={1:['08:30','17:00'],2:['13:30','22:00'],3:['09:30','18:00'],5:['10:00','18:300']};
- const names={1:'Първа смяна',2:'Втора смяна',3:'Трета смяна',5:'Пета смяна'};
+ const times={1:['08:30','17:00'],2:['13:30','22:00'],3:['09:30','18:00'],4:['09:00','17:30'],5:['10:00','18:30']};
+ const names={1:'Първа смяна',2:'Втора смяна',3:'Трета смяна',4:'Четвърта смяна',5:'Пета смяна'};
+ const MONTHLY_SHEET_ID='1jvcmlQEIHcnU4OUcb3guJv865BJBrsTA';
+ const MONTHLY_SHEET_GID='0';
+ const MONTHLY_SHEET_URL='https://docs.google.com/spreadsheets/d/'+MONTHLY_SHEET_ID+'/edit?gid='+MONTHLY_SHEET_GID;
  const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
  const pad=n=>String(n).padStart(2,'0');
  let loadedMonth='', roster={}, loadError='';
@@ -156,52 +159,60 @@ document.getElementById("logoutButton")?.addEventListener("click",()=>{sessionSt
    out+='</tr></tbody></table>';
    tableHost.innerHTML=out;
  }
+ function parseCsv(text){
+   const rows=[];let row=[],value='',quoted=false;
+   for(let i=0;i<text.length;i++){
+     const ch=text[i],next=text[i+1];
+     if(ch==='"'&&quoted&&next==='"'){value+='"';i++;}
+     else if(ch==='"'){quoted=!quoted;}
+     else if(ch===','&&!quoted){row.push(value);value='';}
+     else if((ch==='\\n'||ch==='\\r')&&!quoted){
+       if(ch==='\\r'&&next==='\\n')i++;
+       row.push(value);if(row.some(x=>x.trim()!==''))rows.push(row);
+       row=[];value='';
+     }else value+=ch;
+   }
+   row.push(value);if(row.some(x=>x.trim()!==''))rows.push(row);
+   return rows;
+ }
  async function loadSchedule(){
    const now=new Date(),year=now.getFullYear(),month=now.getMonth();
-   const filename=monthNames[month]+'_'+year+'.xlsx';
-   const path='Schedules/'+filename;
+   const sheetUrl='https://docs.google.com/spreadsheets/d/'+MONTHLY_SHEET_ID+'/export?format=csv&gid='+MONTHLY_SHEET_GID;
    if(heading)heading.textContent='Актуален работен график – '+monthNames[month]+' '+year;
-   if(download){download.href=path;download.download=filename;download.textContent='↓ '+monthNames[month]+' '+year+' – работен график (.xlsx)';}
-   if(firstName==='Весела'){loadedMonth=year+'-'+month; return;}
+   if(download){download.href=MONTHLY_SHEET_URL;download.removeAttribute('download');download.textContent='↓ Отвори актуалния график в Google Sheets';}
+   if(firstName==='Весела'){loadedMonth=year+'-'+month;return;}
    try{
-     if(!window.XLSX)throw new Error('Не е заредена библиотеката за Excel.');
-     const response=await fetch(path+'?v='+Date.now(),{cache:'no-store'});
-     if(!response.ok)throw new Error('Не е намерен файлът '+filename+' в папка Schedules.');
-     const buffer=await response.arrayBuffer();
-     const workbook=XLSX.read(buffer,{type:'array'});
-     const sheet=workbook.Sheets[workbook.SheetNames[0]];
-     if(!sheet)throw new Error('Excel файлът няма работен лист.');
-     const rawName=cell=>cell&&cell.v!==undefined?String(cell.v).trim():'';
+     const response=await fetch(sheetUrl+'&v='+Date.now(),{cache:'no-store'});
+     if(!response.ok)throw new Error('Google Sheets не върна графика. Провери достъпа до файла.');
+     const csv=await response.text();
+     if(/<!doctype html|<html/i.test(csv))throw new Error('Графикът не е публично достъпен за четене. В Google Sheets избери Споделяне → Всеки с връзката → Преглеждащ.');
+     const rows=parseCsv(csv);
+     if(rows.length<5)throw new Error('Не успях да разчета таблицата в Google Sheets.');
+     const header=rows[1]||[];
      const parsed={};
-     const rows={'Георги':5,'Десислава':6,'Доменика':7,'Радостина':8};
-     const rowIndexByName={};
-     for(let r=1;r<=sheet['!ref'].split(':').map(x=>XLSX.utils.decode_cell(x).r)[1]+1;r++){
-       const nm=rawName(sheet[XLSX.utils.encode_cell({r:r-1,c:0})]);
-       if(nm)rowIndexByName[nm]=r-1;
-     }
-     const nameAliases={'Георги':'Георги','Десислава':'Десислава','Десислава ':'Десислава','Доменика':'Доменика','Радостина':'Радостина'};
-     Object.keys(nameAliases).forEach(label=>{
-       const rr=rowIndexByName[label];
-       if(rr===undefined)return;
-       const key=nameAliases[label],days=[];
+     const accepted=['Георги','Десислава','Доменика','Радостина'];
+     rows.forEach((row,index)=>{
+       if(index<2)return;
+       const name=(row[0]||'').trim();
+       if(!accepted.includes(name))return;
+       const days=[];
        for(let d=1;d<=31;d++){
-         const col=4+d-1, cell=sheet[XLSX.utils.encode_cell({r:1,c:col})];
-         const header=cell?Number(cell.v):NaN;
-         if(header!==d)break;
-         const value=sheet[XLSX.utils.encode_cell({r:rr,c:col})];
-         let code=value?value.v:0;
-         if(typeof code==='string'){code=code.trim();if(code!==''&&!Number.isNaN(Number(code)))code=Number(code);}
+         const col=4+d-1;
+         const dayHeader=String(header[col]??'').trim();
+         if(Number(dayHeader)!==d)break;
+         let code=String(row[col]??'').trim();
+         if(code!==''&&!Number.isNaN(Number(code)))code=Number(code);
          days.push(code===''?0:code);
        }
-       parsed[key]=days;
+       if(days.length)parsed[name]=days;
      });
-     if(!Object.keys(parsed).length)throw new Error('Не открих редовете на служителите в Excel файла.');
+     if(!Object.keys(parsed).length)throw new Error('Не открих редовете Георги, Десислава, Доменика и Радостина. Провери структурата на листа.');
      roster=parsed;loadedMonth=year+'-'+month;loadError='';
-     if(status)status.textContent='Зареден график: '+filename+' · данните се обновяват автоматично.';
+     if(status)status.textContent='Зареден график от Google Sheets · данните се обновяват автоматично.';
      renderSchedule(roster,year,month);
    }catch(err){
      roster={};loadedMonth=year+'-'+month;loadError=err.message;
-     if(status)status.textContent='Неуспешно зареждане: '+err.message+' Провери името и местоположението на файла.';
+     if(status)status.textContent='Неуспешно зареждане: '+err.message;
      if(tableHost)tableHost.innerHTML='';
    }
  }
@@ -230,7 +241,7 @@ document.getElementById("logoutButton")?.addEventListener("click",()=>{sessionSt
    const start=new Date(now);start.setHours(sh,sm,0,0);
    const end=new Date(now);end.setHours(eh,em,0,0);
    box.classList.remove('no-shift');
-   if(now<start){const s=Math.floor((start-now)/1000);timeNode.textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);detail.textContent=names[code]+' · започва '+shift[0];return;}
+   if(now<start){const s=Math.floor((end-now)/1000);timeNode.textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);detail.textContent=names[code]+' · '+shift[0]+'–'+shift[1];return;}
    if(now>=end){setState('Смяната приключи',names[code]+' · '+shift[0]+'–'+shift[1]);return;}
    const s=Math.floor((end-now)/1000);timeNode.textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);detail.textContent=names[code]+' · край '+shift[1];
  }
